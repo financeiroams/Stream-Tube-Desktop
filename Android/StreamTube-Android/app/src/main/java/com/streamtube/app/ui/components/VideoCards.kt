@@ -1,6 +1,5 @@
 package com.streamtube.app.ui.components
 
-import com.streamtube.app.R as AppR
 import com.streamtube.app.appText
 
 import com.streamtube.app.R
@@ -205,7 +204,7 @@ fun VideoCard(
                         scope.launch {
                             val url = runCatching { c.youtube.video(video.id).channelUrl }.getOrNull()
                             if (!url.isNullOrBlank()) actions.openChannel(url, video.channelName)
-                            else actions.toast(appText(AppR.string.ui_couldn_t_open_the_channel))
+                            else actions.toast(appText(R.string.ui_couldn_t_open_the_channel))
                         }
                     })
                 }
@@ -242,7 +241,7 @@ fun VideoCard(
                 }
             }
             IconButton(onClick = { actions.showVideoMenu(video) }, modifier = Modifier.offset(y = (-8).dp)) {
-                Icon(Icons.Filled.MoreVert, appText(AppR.string.ui_more), Modifier.size(20.dp))
+                Icon(Icons.Filled.MoreVert, appText(R.string.ui_more), Modifier.size(20.dp))
             }
         }
     }
@@ -298,7 +297,7 @@ fun VideoRow(
             if (meta.isNotBlank()) Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         }
         IconButton(onClick = { actions.showVideoMenu(video, playlistId, fromHistory) }, modifier = Modifier.offset(y = (-6).dp)) {
-            Icon(Icons.Filled.MoreVert, appText(AppR.string.ui_more), Modifier.size(20.dp))
+            Icon(Icons.Filled.MoreVert, appText(R.string.ui_more), Modifier.size(20.dp))
         }
     }
 }
@@ -370,7 +369,7 @@ fun ChannelRow(channel: ChannelItem, modifier: Modifier = Modifier, subscribed: 
 @Composable
 fun VerifiedBadge() {
     Spacer(Modifier.width(4.dp))
-    Icon(Icons.Filled.CheckCircle, appText(AppR.string.ui_verified), Modifier.size(13.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    Icon(Icons.Filled.CheckCircle, appText(R.string.ui_verified), Modifier.size(13.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @Composable

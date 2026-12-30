@@ -125,13 +125,13 @@ class AccountRepository(private val store: SecureStore) {
             return when (err) {
                 "authorization_pending" -> PollResult.Pending
                 "slow_down" -> PollResult.SlowDown
-                "expired_token" -> throw IOException(appText(AppR.string.ui_the_code_expired_try_again))
-                "access_denied" -> throw IOException(appText(AppR.string.ui_sign_in_was_cancelled))
-                else -> throw IOException(appText(AppR.string.ui_sign_in_failed_1, err))
+                "expired_token" -> throw TvSignInException(appText(AppR.string.ui_the_code_expired_try_again))
+                "access_denied" -> throw TvSignInException(appText(AppR.string.ui_sign_in_was_cancelled))
+                else -> throw TvSignInException(appText(AppR.string.ui_sign_in_failed_1, err))
             }
         }
-        val access = J.str(v["access_token"]) ?: throw IOException(appText(AppR.string.ui_sign_in_failed_no_access_token))
-        val refresh = J.str(v["refresh_token"])?.takeIf { it.isNotEmpty() } ?: throw IOException(appText(AppR.string.ui_sign_in_failed_no_refresh_token))
+        val access = J.str(v["access_token"]) ?: throw TvSignInException(appText(AppR.string.ui_sign_in_failed_no_access_token))
+        val refresh = J.str(v["refresh_token"])?.takeIf { it.isNotEmpty() } ?: throw TvSignInException(appText(AppR.string.ui_sign_in_failed_no_refresh_token))
         val expiresAt = now() + ((J.long(v["expires_in"]) ?: 3600) - 60) * 1000
         val account = runCatching { fetchTvAccount(access) }.getOrDefault(AccountInfo(appText(AppR.string.ui_youtube_account)))
         lock.withLock { save(stored.copy(tv = TvSession(access, refresh, expiresAt, account))) }
@@ -412,3 +412,6 @@ class AccountRepository(private val store: SecureStore) {
         }
     }
 }
+
+/** Permanent polling failures must not be retried like network errors. */
+internal class TvSignInException(message: String) : IOException(message)

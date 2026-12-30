@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   apk:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
 
@@ -35,3 +35,6 @@ jobs:
           name: StreamTube-Android-pt-BR
           path: StreamTube-*.apk
           if-no-files-found: error
+      - name: Check Portuguese navigation and settings
+        working-directory: Android/StreamTube-Android
+        run: ./gradlew testDebugUnitTest --tests 'com.streamtube.app.ScreensTest.brazilianPortuguese*' --no-daemon

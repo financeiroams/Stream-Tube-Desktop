@@ -416,7 +416,7 @@ private fun AboutTab(d: ChannelDetails) {
     }
 }
 
-private val AnnotatedPlaceholder = androidx.compose.ui.text.AnnotatedString(appText(AppR.string.ui_this_channel_has_no_description))
+private val AnnotatedPlaceholder get() = androidx.compose.ui.text.AnnotatedString(appText(AppR.string.ui_this_channel_has_no_description))
 
 @Composable
 private fun ChannelHeaderSkeleton() {

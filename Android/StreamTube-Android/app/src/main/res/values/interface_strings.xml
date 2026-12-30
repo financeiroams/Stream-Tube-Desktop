@@ -64,6 +64,7 @@
     <string name="ui_audio_only_m4a">Audio only (M4A)</string>
     <string name="ui_audio_track">Audio track</string>
     <string name="ui_auto">Auto</string>
+    <string name="ui_auto_generated_caption">%1$s (auto-generated)</string>
     <string name="ui_automatic">Automatic</string>
     <string name="ui_autoplay_next_video">Autoplay next video</string>
     <string name="ui_back">Back</string>
@@ -320,6 +321,7 @@
     <string name="ui_no_downloads">No downloads</string>
     <string name="ui_no_home_page">No Home page</string>
     <string name="ui_no_id_yet">No ID yet.</string>
+    <string name="ui_no_live_source">This live stream has no playable source</string>
     <string name="ui_no_matches">No matches</string>
     <string name="ui_no_messages_yet">No messages yet</string>
     <string name="ui_no_minimum">No minimum</string>
@@ -330,6 +332,7 @@
     <string name="ui_no_subscriptions">No subscriptions</string>
     <string name="ui_no_subscriptions_yet">No subscriptions yet</string>
     <string name="ui_no_suggestions_under_the_video">No suggestions under the video</string>
+    <string name="ui_no_video_source">No playable streams were found for this video</string>
     <string name="ui_no_videos_yet">No videos yet</string>
     <string name="ui_no_watch_history">No watch history</string>
     <string name="ui_no_youtube_channels_found_in_this_1_file">No YouTube channels found in this %1$s file</string>
@@ -483,7 +486,6 @@
     <string name="ui_show_video_title_in_player">Show video title in player</string>
     <string name="ui_shuffle">Shuffle</string>
     <string name="ui_sign_in">Sign in</string>
-    <string name="ui_sign_in_2">Sign-in</string>
     <string name="ui_sign_in_failed_1">Sign-in failed (%1$s)</string>
     <string name="ui_sign_in_failed_no_access_token">Sign-in failed: no access token</string>
     <string name="ui_sign_in_failed_no_refresh_token">Sign-in failed: no refresh token</string>
@@ -542,7 +544,6 @@
     <string name="ui_synced">"Synced "</string>
     <string name="ui_tap_to_copy_keep_it_secret_it_lets">Tap to copy. Keep it secret: it lets anyone submit as you.</string>
     <string name="ui_the_chat_has_ended">The chat has ended</string>
-    <string name="ui_the_code">The code</string>
     <string name="ui_the_code_expired">The code expired.</string>
     <string name="ui_the_code_expired_try_again">The code expired. Try again.</string>
     <string name="ui_the_comments_section_is_hidden">The comments section is hidden</string>

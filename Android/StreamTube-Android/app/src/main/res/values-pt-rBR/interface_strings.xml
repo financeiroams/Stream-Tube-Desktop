@@ -64,6 +64,7 @@
     <string name="ui_audio_only_m4a">Somente áudio (M4A)</string>
     <string name="ui_audio_track">Faixa de áudio</string>
     <string name="ui_auto">Automático</string>
+    <string name="ui_auto_generated_caption">%1$s (gerada automaticamente)</string>
     <string name="ui_automatic">Automático</string>
     <string name="ui_autoplay_next_video">Reproduzir próximo vídeo automaticamente</string>
     <string name="ui_back">Voltar</string>
@@ -320,6 +321,7 @@
     <string name="ui_no_downloads">Nenhum download</string>
     <string name="ui_no_home_page">Sem página inicial</string>
     <string name="ui_no_id_yet">Ainda não há ID.</string>
+    <string name="ui_no_live_source">Não há uma fonte disponível para reproduzir esta transmissão</string>
     <string name="ui_no_matches">Nenhum resultado</string>
     <string name="ui_no_messages_yet">Ainda não há mensagens</string>
     <string name="ui_no_minimum">Sem mínimo</string>
@@ -330,6 +332,7 @@
     <string name="ui_no_subscriptions">Nenhuma inscrição</string>
     <string name="ui_no_subscriptions_yet">Você ainda não tem inscrições</string>
     <string name="ui_no_suggestions_under_the_video">Oculta sugestões abaixo do vídeo</string>
+    <string name="ui_no_video_source">Nenhuma fonte disponível para reproduzir este vídeo</string>
     <string name="ui_no_videos_yet">Ainda não há vídeos</string>
     <string name="ui_no_watch_history">Histórico de exibição vazio</string>
     <string name="ui_no_youtube_channels_found_in_this_1_file">Nenhum canal do YouTube encontrado neste arquivo %1$s</string>
@@ -483,7 +486,6 @@
     <string name="ui_show_video_title_in_player">Exibir título no player</string>
     <string name="ui_shuffle">Ordem aleatória</string>
     <string name="ui_sign_in">Fazer login</string>
-    <string name="ui_sign_in_2">Login</string>
     <string name="ui_sign_in_failed_1">Login malsucedido (%1$s)</string>
     <string name="ui_sign_in_failed_no_access_token">Login malsucedido. Token de acesso ausente</string>
     <string name="ui_sign_in_failed_no_refresh_token">Login malsucedido. Token de renovação ausente</string>
@@ -542,7 +544,6 @@
     <string name="ui_synced">"Sincronização concluída: "</string>
     <string name="ui_tap_to_copy_keep_it_secret_it_lets">Toque para copiar. Mantenha em segredo, pois esse ID permite enviar contribuições em seu nome.</string>
     <string name="ui_the_chat_has_ended">O chat terminou</string>
-    <string name="ui_the_code">O código</string>
     <string name="ui_the_code_expired">O código expirou.</string>
     <string name="ui_the_code_expired_try_again">O código expirou. Tente novamente.</string>
     <string name="ui_the_comments_section_is_hidden">Oculta a seção de comentários</string>

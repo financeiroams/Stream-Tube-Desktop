@@ -147,7 +147,7 @@ fun LiveChatContent(chat: LiveChatController, modifier: Modifier = Modifier) {
                         val err = chat.send(text)
                         when {
                             err == null -> draft = ""
-                            err.contains("Sign in with Google") || err.contains("Faça login com o Google") -> actions.toast(err, appText(AppR.string.ui_sign_in)) { actions.openAccount() }
+                            err == appText(AppR.string.ui_youtube_only_takes_chat_messages_from_a_google) || err.contains("Sign in with Google") -> actions.toast(err, appText(AppR.string.ui_sign_in)) { actions.openAccount() }
                             else -> actions.toast(err)
                         }
                     }

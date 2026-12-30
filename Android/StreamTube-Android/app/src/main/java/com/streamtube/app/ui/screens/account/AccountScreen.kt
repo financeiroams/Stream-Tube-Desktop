@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.sp
 import com.streamtube.app.data.account.AccountInfo
 import com.streamtube.app.data.account.DeviceCode
 import com.streamtube.app.data.account.PollResult
+import com.streamtube.app.data.account.TvSignInException
 import com.streamtube.app.ui.LocalActions
 import com.streamtube.app.ui.LocalContainer
 import com.streamtube.app.ui.components.AppLogo
@@ -212,7 +213,7 @@ private fun CodeSignIn(dc: DeviceCode, onCancel: () -> Unit, onApproved: (Accoun
                 }
             } catch (e: java.io.IOException) {
                 // A dropped connection is retried; Google's own refusals end the attempt.
-                if (e.message?.startsWith(appText(AppR.string.ui_sign_in_2)) == true || e.message?.startsWith(appText(AppR.string.ui_the_code)) == true) { error = e.message; break }
+                if (e is TvSignInException) { error = e.message; break }
             }
         }
     }

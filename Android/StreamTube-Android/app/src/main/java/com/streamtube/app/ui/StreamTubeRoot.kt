@@ -1,6 +1,5 @@
 package com.streamtube.app.ui
 
-import com.streamtube.app.R as AppR
 import com.streamtube.app.appText
 
 import androidx.compose.ui.res.stringResource
@@ -185,7 +184,7 @@ fun StreamTubeRoot(container: AppContainer, hooks: ActivityHooks, links: Flow<St
                 override fun showVideoMenu(video: VideoItem, playlistId: Long?, fromHistory: Boolean) { menuFor = MenuTarget(video, playlistId, fromHistory) }
                 override fun share(title: String, url: String) {
                     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, url).putExtra(Intent.EXTRA_SUBJECT, title)
-                    context.startActivity(Intent.createChooser(send, appText(AppR.string.ui_share)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    context.startActivity(Intent.createChooser(send, appText(R.string.ui_share)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
                 override fun openUrl(url: String) {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -219,7 +218,7 @@ fun StreamTubeRoot(container: AppContainer, hooks: ActivityHooks, links: Flow<St
                     if (uri.scheme?.lowercase() !in setOf("http", "https")) return openSearch(url)
                     val browser = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER)
                         .setData(uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    runCatching { context.startActivity(browser) }.onFailure { toast(appText(AppR.string.ui_couldn_t_open_this_link)) }
+                    runCatching { context.startActivity(browser) }.onFailure { toast(appText(R.string.ui_couldn_t_open_this_link)) }
                 }
                 private fun collapsePlayer() {
                     if (sheet.progress.value > 0.5f && manager.state.value.current != null) scope.launch { sheet.collapse() }
@@ -234,7 +233,7 @@ fun StreamTubeRoot(container: AppContainer, hooks: ActivityHooks, links: Flow<St
         LaunchedEffect(Unit) {
             manager.events.collect { e ->
                 when (e) {
-                    is PlayerEvent.Skipped -> actions.toast(appText(AppR.string.ui_skipped_1, context.getString(e.segment.category.labelRes()).lowercase()), appText(AppR.string.ui_undo)) { manager.undoSkip(e) }
+                    is PlayerEvent.Skipped -> actions.toast(appText(R.string.ui_skipped_1, context.getString(e.segment.category.labelRes()).lowercase()), appText(R.string.ui_undo)) { manager.undoSkip(e) }
                     is PlayerEvent.Message -> actions.toast(e.text)
                 }
             }
@@ -439,10 +438,10 @@ private fun AppUpdateDialog(
     onDismiss: () -> Unit,
 ) {
     val (title, release) = when (state) {
-        is com.streamtube.app.data.update.UpdateState.Available -> appText(AppR.string.ui_new_update_available) to state.release
-        is com.streamtube.app.data.update.UpdateState.Downloading -> appText(AppR.string.ui_downloading_update) to state.release
-        is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> appText(AppR.string.ui_ready_to_install) to state.release
-        is com.streamtube.app.data.update.UpdateState.Error -> appText(AppR.string.ui_update_failed) to state.release
+        is com.streamtube.app.data.update.UpdateState.Available -> appText(R.string.ui_new_update_available) to state.release
+        is com.streamtube.app.data.update.UpdateState.Downloading -> appText(R.string.ui_downloading_update) to state.release
+        is com.streamtube.app.data.update.UpdateState.ReadyToInstall -> appText(R.string.ui_ready_to_install) to state.release
+        is com.streamtube.app.data.update.UpdateState.Error -> appText(R.string.ui_update_failed) to state.release
         else -> return
     }
     androidx.compose.material3.AlertDialog(
@@ -451,7 +450,7 @@ private fun AppUpdateDialog(
         text = {
             Column {
                 if (release != null) {
-                    Text(appText(AppR.string.ui_stream_tube_1_is_available, release.version), style = MaterialTheme.typography.bodyMedium)
+                    Text(appText(R.string.ui_stream_tube_1_is_available, release.version), style = MaterialTheme.typography.bodyMedium)
                     if (release.notes.isNotBlank()) {
                         Spacer(Modifier.height(8.dp))
                         Text(
@@ -483,24 +482,24 @@ private fun AppUpdateDialog(
                 ) {
                     androidx.compose.material3.Checkbox(checked = deleteAfterInstall, onCheckedChange = onToggleDeleteAfterInstall)
                     Spacer(Modifier.size(6.dp))
-                    Text(appText(AppR.string.ui_delete_apk_after_installation), style = MaterialTheme.typography.bodySmall)
+                    Text(appText(R.string.ui_delete_apk_after_installation), style = MaterialTheme.typography.bodySmall)
                 }
             }
         },
         confirmButton = {
             when (state) {
                 is com.streamtube.app.data.update.UpdateState.Available ->
-                    TextButton(onClick = { onUpdate(state.release) }) { Text(appText(AppR.string.ui_update)) }
+                    TextButton(onClick = { onUpdate(state.release) }) { Text(appText(R.string.ui_update)) }
                 is com.streamtube.app.data.update.UpdateState.ReadyToInstall ->
-                    TextButton(onClick = { onInstall(state.file) }) { Text(appText(AppR.string.ui_install)) }
+                    TextButton(onClick = { onInstall(state.file) }) { Text(appText(R.string.ui_install)) }
                 is com.streamtube.app.data.update.UpdateState.Error ->
-                    state.release?.let { rel -> TextButton(onClick = { onUpdate(rel) }) { Text(appText(AppR.string.ui_retry)) } }
+                    state.release?.let { rel -> TextButton(onClick = { onUpdate(rel) }) { Text(appText(R.string.ui_retry)) } }
                 else -> {}
             }
         },
         dismissButton = {
             if (state !is com.streamtube.app.data.update.UpdateState.Downloading) {
-                TextButton(onClick = onDismiss) { Text(appText(AppR.string.ui_update_later)) }
+                TextButton(onClick = onDismiss) { Text(appText(R.string.ui_update_later)) }
             }
         },
     )
